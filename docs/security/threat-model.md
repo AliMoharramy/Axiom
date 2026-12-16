@@ -1,24 +1,22 @@
 # Trust and threat model
 
-Status: draft. The v0.1 prototype is offline and not a production sandbox.
+Status: design candidate; no production sandbox or live financial guarantees.
 
-## Assets and boundaries
+## Boundary
 
-Protect integrity of source, checked AST, evidence metadata, decision output and diagnostics. Treat source code, AI output, documents and user-provided JSON as untrusted. Trust the interpreter, its configuration and explicitly selected host fixtures. Synthetic fixtures are not real identity attestations. No real credentials or transactions may enter examples or tests.
+Source code and AI outputs are untrusted. The interpreter, its configuration and deliberately selected synthetic fixtures form the demo trust boundary. The fixture loader validates structure and types, not authenticity. A user controlling the fixture can assert Known; this is expected in a simulation. The language itself cannot mint Known evidence or bypass static evidence access checks. Future adapters must independently authenticate real evidence.
 
-| Threat | Proposed mitigation / required test |
+| Threat | Required mitigation/test |
 |---|---|
-| Evidence forgery | No language-level Known constructor; strict host fixture validation; negative tests |
-| Missing evidence treated as false or true | Explicit unknown variant and exhaustive behavior tests |
-| Type confusion / overflow | Static checker plus defensive runtime checks |
-| Unauthorized effect | No external effect syntax or adapters in v0.1 |
-| Resource exhaustion | Source, depth, call and evaluation-step limits; fuzz tests |
-| Misleading trace | Emit events only for evaluated rules; stable ordering; golden tests |
-| Sensitive data leakage | Redact inputs by default; no raw secrets in fixtures |
-| Prompt injection | Treat model/tool text as data; future adapters cannot grant capabilities |
-| Approval replay / state races | Future action tokens bound to operation, actor, freshness and state; atomic checks at effect boundary |
-| Duplicate external action | Future durable idempotency and reconciliation; no claim of exactly-once execution |
+| Source-level evidence forgery | No constructors or unchecked .value; negative tests |
+| Host input confusion | Reject malformed/duplicate/unknown fields and wrong types |
+| Unknown treated as false/true | Explicit tags and refinement tests |
+| Arithmetic/type failures | Static checks, checked arithmetic and runtime guards |
+| External action | No effect syntax or adapters in v0.1 |
+| Resource exhaustion | Enforce specification bounds and fuzz frontend |
+| Misleading trace | Only evaluated rules, deterministic order and golden fixtures |
+| Sensitive data leakage | No raw inputs in diagnostic/trace; no secrets in programs/fixtures |
+| Prompt injection | Treat model/tool text as data; future adapters cannot grant authority |
+| Approval replay, races, duplicate actions | Future action-bound approvals, current-state checks, durable idempotency and reconciliation |
 
-## Release boundaries
-
-No live financial integration, network calls, real approval system or claims of compliance. A decision of allow is not proof that an external operation is safe or authorized. Security-sensitive changes require negative tests and explicit review. Future effects require a separate threat-model revision.
+allow is a decision result, not a real authorization. No network, actual payments or claims of compliance. See [contract](../language/contract.md) for precise bounds.

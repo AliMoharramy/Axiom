@@ -1,22 +1,16 @@
 # Research and evaluation plan
 
-Status: initial research agenda; not a completed literature review.
+Status: focused preliminary comparison, not a systematic literature review or empirical result.
 
-## Questions
+## Related designs
 
-- Can evidence tags and static refinement prevent accidental use of unknown values?
-- Does structured decision output improve inspection versus ordinary conditional logic?
-- Can the pure core remain deterministic when future model interactions are separated into effects?
-- Can AI-generated code be validated using structured diagnostics and a small grammar?
+- [Open Policy Agent — Rego policy language](https://www.openpolicyagent.org/docs/policy-language), accessed 2026-12-16: declarative queries over structured data, including undefined results; built-in errors may be undefined by default, with a strict option. Axiom's candidate instead uses typed Known/Unknown inputs, ordered terminal decisions and explicit evaluation failures.
+- [Cedar — Authorization](https://docs.cedarpolicy.com/auth/authorization.html), accessed 2026-12-16: authorization with default deny and forbid overriding permit. Axiom v0.1 uses first-match rules with a mandatory fallback; it intentionally does not grant authorization. Ordering is a design trade-off and must be tested, not a security superiority claim.
 
-## Related work to review
+Neither comparison establishes novelty. Further work should examine provenance, refinement types, effects, capability security, LMQL and MCP before claiming research contributions or releasing advanced versions.
 
-Primary starting points (not yet a systematic comparison): [Rego / Open Policy Agent](https://www.openpolicyagent.org/docs/), [Cedar](https://www.cedarpolicy.com/), [LMQL](https://lmql.ai/), [Koka](https://koka-lang.github.io/koka/doc/index.html), [Datalog](https://en.wikipedia.org/wiki/Datalog), and [MCP specification](https://modelcontextprotocol.io/specification/). Review refinement types, information-flow control, provenance, effect systems, capability security and three-valued logic. Record exact editions and access dates in the eventual bibliography.
+## Evaluation for the professor
 
-## Evaluation protocol
+Compare identical synthetic withdrawal scenarios with a small conventional Go conditional baseline that explicitly handles missing identity. Record expected outcomes before testing, actual outcomes, rejected invalid programs, determinism and trace completeness. Describe the added language machinery and trade-offs; no claims of superiority, token savings or production readiness without evidence. Report exact commands, version and limitations, and disclose AI assistance per course policy.
 
-Create identical synthetic scenarios for a conventional Go baseline and Axiom. Document expected decisions before implementation. Measure correctness, rejected invalid programs, determinism, trace completeness, code size and diagnostic usefulness. A future AI generation experiment must record model/version, prompts, sample size, validation criteria and limitations; no claims of token savings or superior correctness before measurement.
-
-## Academic deliverables
-
-Problem statement, related work, grammar, type and evaluation rules, architecture, reference implementation, test evidence, reproducible demo, limitations and future work. Distinguish design claims from measured results. Record AI assistance according to course policy.
+See [conformance expectations](../tests/conformance/README.md).
