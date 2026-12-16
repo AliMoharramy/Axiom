@@ -1,0 +1,16 @@
+// Illustrative source only; not executable until v0.1 is implemented.
+// amount uses minor units in a single simulated currency.
+decision withdrawal(amount: Int, identity: Evidence<Bool>) {
+    when identity is unknown {
+        review because "Identity evidence missing";
+    }
+    when identity.value == false {
+        deny because "Identity verification failed";
+    }
+    when amount <= 0 {
+        deny because "Invalid amount";
+    }
+    otherwise {
+        allow because "Decision requirements satisfied";
+    }
+}
