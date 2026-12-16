@@ -1,0 +1,18 @@
+# Go build / test output
+/bin/
+/dist/
+*.exe
+*.test
+*.out
+coverage.*
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

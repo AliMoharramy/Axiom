@@ -1,0 +1,37 @@
+(* Axiom v0.1 draft. Lexical details and precedence subject to review. *)
+program       = { declaration } ;
+declaration   = function | decision ;
+function      = "fn", identifier, "(", [ parameters ], ")", "->", type, block ;
+decision      = "decision", identifier, "(", [ parameters ], ")", "{", { rule }, fallback, "}" ;
+parameters    = parameter, { ",", parameter } ;
+parameter     = identifier, ":", type ;
+type          = "Int" | "Bool" | "Text" | "Unit" | "Evidence", "<", scalar, ">" ;
+scalar        = "Int" | "Bool" | "Text" ;
+rule          = "when", expression, "{", outcome, "}" ;
+fallback      = "otherwise", "{", outcome, "}" ;
+outcome       = ("allow" | "deny" | "review"), "because", string, ";" ;
+block         = "{", { statement }, "}" ;
+statement     = "let", identifier, [ ":", type ], "=", expression, ";"
+              | "return", [ expression ], ";"
+              | "if", expression, block, [ "else", block ] ;
+expression    = disjunction ;
+disjunction   = conjunction, { "||", conjunction } ;
+conjunction   = equality, { "&&", equality } ;
+equality      = comparison, [ ("==" | "!="), comparison ] ;
+comparison    = sum, [ ("<" | "<=" | ">" | ">="), sum | "is", "unknown" ] ;
+sum           = product, { ("+" | "-"), product } ;
+product       = unary, { ("*" | "/"), unary } ;
+unary         = ("!" | "-"), unary | primary ;
+primary       = integer | string | "true" | "false"
+              | identifier, [ "(", [ arguments ], ")" | ".", "value" ]
+              | "(", expression, ")" ;
+arguments     = expression, { ",", expression } ;
+identifier    = letter, { letter | digit } ;
+integer       = digit, { digit } ;
+letter        = "A"… "Z" | "a"… "z" | "_" ;
+digit         = "0"… "9" ;
+(* string: double-quoted UTF-8 text with escapes for quote, backslash, newline,
+   carriage return and tab. Reject invalid escape sequences and unterminated strings.
+   Whitespace and // line comments are ignored outside strings.
+   Keywords are reserved; longest-match operators. Full input must be consumed.
+   Decision calls and evidence construction are host-only in this draft. *)
