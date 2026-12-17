@@ -1,6 +1,6 @@
 # v0.1 conformance expectations
 
-Status: specification fixtures. A02 adds executable tests for lexical, syntax, span and frontend limit cases. A03 adds checker tests for the applicable static typing, scope, return-flow, recursion, decision and evidence-refinement cases. A04–A05 must turn the remaining host and runtime cases into automated tests. Runtime outcomes in the table remain expectations, not observed results. Each program is checked as a whole; expected error codes refer to the first failing phase.
+Status: specification fixtures. A02 adds executable tests for lexical, syntax, span and frontend limit cases. A03 adds checker tests for static typing, scope, return-flow, recursion, decision and evidence-refinement cases. A04 adds runtime tests for D01–D05, applicable L/H cases, trace determinism, strict host JSON, arithmetic and evaluation limits. A05 remains responsible for CLI conformance. The table defines expected behavior; runtime coverage is implemented in package tests and is not a separate certification. Each program is checked as a whole; expected error codes refer to the first failing phase.
 
 ## Fintech fixture
 

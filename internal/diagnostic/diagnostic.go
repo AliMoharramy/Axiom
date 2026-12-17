@@ -7,14 +7,19 @@ import (
 )
 
 const (
-	LexicalError  = "AX101"
-	SyntaxError   = "AX201"
-	TypeError     = "AX301"
-	NameError     = "AX302"
-	EvidenceError = "AX303"
-	FlowError     = "AX304"
-	ReasonError   = "AX305"
-	LimitError    = "AX601"
+	LexicalError          = "AX101"
+	SyntaxError           = "AX201"
+	TypeError             = "AX301"
+	NameError             = "AX302"
+	EvidenceError         = "AX303"
+	FlowError             = "AX304"
+	ReasonError           = "AX305"
+	LookupError           = "AX401"
+	HostInputError        = "AX402"
+	ArithmeticError       = "AX501"
+	RuntimeInvariantError = "AX502"
+	LimitError            = "AX601"
+	EvaluationLimitError  = "AX602"
 )
 
 // Diagnostic is a stable machine-readable compiler error.

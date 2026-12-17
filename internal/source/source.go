@@ -9,6 +9,8 @@ const (
 	MaxDeclarations     = 128
 	MaxParameters       = 32
 	MaxDecodedTextBytes = 4096
+	MaxActiveCalls      = 32
+	MaxEvaluationSteps  = 10000
 )
 
 // Position is a one-based line and byte column paired with a zero-based byte offset.

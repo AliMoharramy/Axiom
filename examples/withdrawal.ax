@@ -1,4 +1,4 @@
-// Illustrative source only; not executable until v0.1 is implemented.
+// Evaluated by the v0.1 library pipeline; CLI support is planned for A05.
 // amount uses minor units in a single simulated currency.
 decision withdrawal(amount: Int, identity: Evidence<Bool>) {
     when identity is unknown {
