@@ -7,12 +7,17 @@ import (
 )
 
 const (
-	LexicalError = "AX101"
-	SyntaxError  = "AX201"
-	LimitError   = "AX601"
+	LexicalError  = "AX101"
+	SyntaxError   = "AX201"
+	TypeError     = "AX301"
+	NameError     = "AX302"
+	EvidenceError = "AX303"
+	FlowError     = "AX304"
+	ReasonError   = "AX305"
+	LimitError    = "AX601"
 )
 
-// Diagnostic is a stable machine-readable frontend error.
+// Diagnostic is a stable machine-readable compiler error.
 type Diagnostic struct {
 	Code    string       "json:\"code\""
 	Message string       "json:\"message\""
