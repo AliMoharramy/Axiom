@@ -1,6 +1,6 @@
 # v0.1 conformance expectations
 
-Status: design fixtures, not executed tests. A02–A05 must turn these cases into automated tests. Each program is checked as a whole; expected error codes refer to the first failing phase.
+Status: specification fixtures. A02 adds executable tests for lexical, syntax, span and frontend limit cases; A03–A05 must turn the remaining semantic, host and runtime cases into automated tests. The expectations below are not reported as observed results. Each program is checked as a whole; expected error codes refer to the first failing phase.
 
 ## Fintech fixture
 
@@ -50,7 +50,7 @@ For successful function-only fragments, append a decision with a guard comparing
 | H03 | known evidence without reference, wrong scalar type, extra fields or null | AX402 |
 | H04 | unknown evidence with value or unrecognized reason | AX402 |
 | H05 | malformed UTF-8 or trailing JSON document | AX402 |
-| R01 | source > 65536 bytes or syntax depth > 64 | AX601 |
+| R01 | source > 65536 bytes or syntax/whole-AST depth > 64 (including mixed blocks and expressions) | AX601 |
 | R02 | >32 active function calls or >10000 evaluation steps | AX602 |
 | R03 | host input >65536 bytes or nesting >16 | AX402 |
 

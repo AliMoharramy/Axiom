@@ -1,6 +1,6 @@
 # Axiom v0.1 semantics
 
-Status: normative candidate pending A01 acceptance. MUST describes expected behavior, not an implemented guarantee. See [grammar](grammar.ebnf) and [host contract](contract.md).
+Status: accepted A01 normative specification. MUST describes expected behavior, not an implemented guarantee. See [grammar](grammar.ebnf) and [host contract](contract.md).
 
 ## Lexical rules
 

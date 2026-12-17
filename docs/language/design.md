@@ -1,6 +1,6 @@
 # Axiom language design — v0.1
 
-Status: A01 specification candidate, pending maintainer acceptance. The normative candidate consists of [grammar](grammar.ebnf), [semantics](semantics.md) and [host/CLI contract](contract.md). This overview does not override them.
+Status: A01 specification accepted. The normative v0.1 specification consists of [grammar](grammar.ebnf), [semantics](semantics.md) and [host/CLI contract](contract.md). This overview does not override them.
 
 Axiom is a small statically typed interpreted language with evidence-sensitive decisions. Evidence-oriented programming is its proposed design philosophy, not an established paradigm or demonstrated research novelty.
 

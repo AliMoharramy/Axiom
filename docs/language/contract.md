@@ -1,6 +1,6 @@
 # v0.1 host, CLI and output contract
 
-Status: normative candidate pending A01 acceptance.
+Status: accepted A01 normative specification.
 
 ## CLI
 
@@ -78,4 +78,4 @@ A missing fallback is AX201. Implementations may choose the first error within a
 | Active function calls | 32 |
 | Evaluation steps | 10000 |
 
-Reject excessive source/text literals during frontend validation; excessive host text/input during host validation. Count one evaluation step per entered expression, statement, decision rule (including fallback) and function call entry, in addition to the nodes evaluated within each; abort before step 10001. Check nesting during parsing and AST validation, not only after recursion. Host oversized/invalid inputs use AX402 (unreadable file AX401). These are prototype safeguards, not hardened sandbox guarantees.
+Reject excessive source/text literals during frontend validation; excessive host text/input during host validation. Count one evaluation step per entered expression, statement, decision rule (including fallback) and function call entry, in addition to the nodes evaluated within each; abort before step 10001. Check nesting during parsing and AST validation, not only after recursion. The AST limit counts structural nodes along each root-to-leaf path, with Program at depth 1; depth 64 is accepted and depth 65 is rejected. Include declarations, blocks, statements, rules, outcomes, type/parameter nodes and expression nodes (including groups). This conservative counting convention also bounds mixed block/expression nesting. The independent syntax-recursion guard remains in force. Host oversized/invalid inputs use AX402 (unreadable file AX401). These are prototype safeguards, not hardened sandbox guarantees.
