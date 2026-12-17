@@ -1,6 +1,6 @@
 # Reference implementation architecture
 
-Status: the Go source frontend and static checker are implemented in internal/source, internal/token, internal/diagnostic, internal/lexer, internal/ast, internal/parser and internal/checker. Evaluation, host input and CLI packages remain planned.
+Status: the Go source frontend, static checker and deterministic library runtime are implemented. CLI support remains planned.
 
 ```mermaid
 flowchart TD
@@ -26,19 +26,19 @@ flowchart TD
 | internal/ast | Syntax node definitions and source spans | Implemented |
 | internal/parser | Recursive descent with precedence-layered expression parsing | Implemented |
 | internal/checker | Name resolution, exact typing, evidence refinement, definite return, recursion checks, and sealed checked-program results | Implemented |
-| internal/value | Runtime values and evidence tags | Planned |
-| internal/eval | Pure evaluation and decision rules | Planned |
-| internal/host | Synthetic input decoding and trusted construction | Planned |
+| internal/value | Immutable scalar, Unit and tagged evidence runtime values | Implemented |
+| internal/eval | Pure checked-program evaluation, lexical scopes, decision rules and fixed resource budgets | Implemented |
+| internal/host | Strict bounded JSON fixture decoding and explicit synthetic evidence construction | Implemented |
 | internal/diagnostic | Stable diagnostic records and rendering | Implemented |
-| internal/trace | Ordered decision events and serialization | Planned |
-| tests/conformance | Language-level positive and negative fixtures | Expectations documented; applicable frontend cases covered by package tests |
-| examples | Demonstrations; initially illustrative | Existing examples remain illustrative |
+| internal/trace | Ordered decision events and logical result serialization | Implemented |
+| tests/conformance | Language-level positive and negative expectations | D01–D05, applicable L/H cases and runtime limits are exercised by package tests; CLI cases remain planned |
+| examples | Demonstrations | `examples/withdrawal.ax` is evaluated through parser, checker, host decoder and evaluator tests |
 
 Dependencies flow from CLI to frontend/checker/evaluator, never the reverse. Evaluator accepts only checked programs and validates host inputs again. AST and diagnostics must not depend on external providers. Host adapter is the sole trusted source of known evidence. Use standard library initially; dependencies require rationale.
 
 ## Validation
 
-Unit tests per package, grammar/precedence tests, checked arithmetic edge cases, golden diagnostics, evidence refinement and non-forgeability tests, first-match traces, repeatability tests and lexer/parser fuzzing. The checker accepts ASTs, validates structural depth and type/name/control-flow rules, and returns a `CheckedProgram` whose syntax tree is private and only exposed as a defensive copy. Resource limits (source length, nesting and evaluation steps) must be enforced before running untrusted inputs. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. No claims of a hardened sandbox.
+Unit tests per package cover grammar/precedence, checked arithmetic, evidence refinement, host JSON, first-match traces, repeatability and bounded execution. The checker accepts ASTs, validates structural depth and type/name/control-flow rules, and returns a `CheckedProgram` whose syntax tree is private and only exposed as a defensive copy. The evaluator accepts only that sealed checked representation, validates typed host values before guards, and enforces 32 active calls and 10000 evaluation steps. Host input rejects duplicate keys, invalid UTF-8, trailing documents and excessive size or nesting. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. These are prototype safeguards, not a hardened sandbox.
 
 ## Tooling
 
