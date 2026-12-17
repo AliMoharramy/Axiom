@@ -1,4 +1,4 @@
-(* Axiom v0.1 candidate; see semantics.md for lexical and static rules. *)
+(* Accepted Axiom v0.1 grammar; see semantics.md for lexical and static rules. *)
 program       = declaration, { declaration }, EOF ;
 declaration   = function | decision ;
 function      = "fn", identifier, "(", [ parameters ], ")", "->", type, block ;

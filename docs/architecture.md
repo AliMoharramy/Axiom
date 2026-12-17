@@ -1,6 +1,6 @@
 # Reference implementation architecture
 
-Status: planned; no packages implemented.
+Status: the Go source frontend is implemented in internal/source, internal/token, internal/diagnostic, internal/lexer, internal/ast and internal/parser. Static checking, evaluation, host input and CLI packages remain planned.
 
 ```mermaid
 flowchart TD
@@ -15,24 +15,24 @@ flowchart TD
     E --> D
 ```
 
-## Planned Go package layout
+## Go package layout
 
-| Path | Responsibility |
-|---|---|
-| cmd/axiom | CLI entry point, input/output and exit status |
-| internal/source | Source files, byte spans, line mapping |
-| internal/token | Token kinds and locations |
-| internal/lexer | UTF-8 scanning and lexical diagnostics |
-| internal/ast | Typed node definitions and source spans |
-| internal/parser | Recursive descent and Pratt expression parsing |
-| internal/checker | Name resolution, typing, evidence refinement, call graph |
-| internal/value | Runtime values and evidence tags |
-| internal/eval | Pure evaluation and decision rules |
-| internal/host | Synthetic input decoding and trusted construction |
-| internal/diagnostic | Stable diagnostic records and rendering |
-| internal/trace | Ordered decision events and serialization |
-| tests/conformance | Language-level positive and negative fixtures |
-| examples | Demonstrations; initially illustrative |
+| Path | Responsibility | Status |
+|---|---|---|
+| cmd/axiom | CLI entry point, input/output and exit status | Planned |
+| internal/source | Source files, byte spans, line mapping | Implemented |
+| internal/token | Token kinds and locations | Implemented |
+| internal/lexer | UTF-8 scanning and lexical diagnostics | Implemented |
+| internal/ast | Syntax node definitions and source spans | Implemented |
+| internal/parser | Recursive descent and Pratt expression parsing | Implemented |
+| internal/checker | Name resolution, typing, evidence refinement, call graph | Planned |
+| internal/value | Runtime values and evidence tags | Planned |
+| internal/eval | Pure evaluation and decision rules | Planned |
+| internal/host | Synthetic input decoding and trusted construction | Planned |
+| internal/diagnostic | Stable diagnostic records and rendering | Implemented |
+| internal/trace | Ordered decision events and serialization | Planned |
+| tests/conformance | Language-level positive and negative fixtures | Expectations documented; applicable frontend cases covered by package tests |
+| examples | Demonstrations; initially illustrative | Existing examples remain illustrative |
 
 Dependencies flow from CLI to frontend/checker/evaluator, never the reverse. Evaluator accepts only checked programs and validates host inputs again. AST and diagnostics must not depend on external providers. Host adapter is the sole trusted source of known evidence. Use standard library initially; dependencies require rationale.
 
@@ -42,4 +42,4 @@ Unit tests per package, grammar/precedence tests, checked arithmetic edge cases,
 
 ## Tooling
 
-Planned commands: axiom check FILE; axiom run FILE --decision NAME --input FILE --json. Toolchain version and module path are selected at implementation kickoff. CI is deferred until runtime commands exist and owner confirms budget; local checks must remain available.
+Planned commands: axiom check FILE; axiom run FILE --decision NAME --input FILE --json. The module path and Go 1.26.0 minimum are recorded in go.mod. CI is deferred until runtime commands exist and owner confirms budget; local checks remain available.

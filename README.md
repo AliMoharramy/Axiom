@@ -6,7 +6,7 @@ Axiom is an early-stage language design and research project for human developer
 
 Its first practical application is a simulated fintech decision engine. The language core is domain-neutral; finance is a proving ground, not a restriction.
 
-> Status: design phase. No executable interpreter, released specification, production security guarantee or live financial integration exists yet.
+> Status: v0.1 specification accepted; the source frontend is implemented. No interpreter, production security guarantee or live financial integration exists yet.
 
 ## Why Axiom?
 
@@ -38,7 +38,7 @@ This is a design sketch, not executable code. An allow decision does not itself 
 - [Vision and manifesto](docs/manifesto.md)
 - [Language design and v0.1 scope](docs/language/design.md)
 - [Semantic model](docs/language/semantics.md)
-- [Grammar draft](docs/language/grammar.ebnf)
+- [Language grammar](docs/language/grammar.ebnf)
 - [Architecture](docs/architecture.md)
 - [Trust and threat model](docs/security/threat-model.md)
 - [Fintech demonstration](docs/use-cases/fintech.md)
@@ -49,6 +49,6 @@ This is a design sketch, not executable code. An allow decision does not itself 
 
 ## Development
 
-The planned reference implementation is Go, with a handwritten lexer, parser, static checker and tree-walking interpreter. No build or install commands are available until implementation starts.
+The reference implementation uses Go and the standard library. The source frontend provides source spans, diagnostics, a lexer, AST and parser. Run go test ./..., go vet ./... and go build ./... for local checks. Static checking, interpretation and CLI execution are later academic issues.
 
 Axiom is intended for eventual open-source publication. Repository visibility and licensing remain owner-controlled; no open-source license has been granted yet.

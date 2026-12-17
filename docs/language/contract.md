@@ -1,6 +1,6 @@
 # v0.1 host, CLI and output contract
 
-Status: normative candidate pending A01 acceptance.
+Status: accepted A01 normative specification.
 
 ## CLI
 

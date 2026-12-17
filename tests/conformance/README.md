@@ -1,6 +1,6 @@
 # v0.1 conformance expectations
 
-Status: design fixtures, not executed tests. A02–A05 must turn these cases into automated tests. Each program is checked as a whole; expected error codes refer to the first failing phase.
+Status: specification fixtures. A02 adds executable tests for lexical, syntax, span and frontend limit cases; A03–A05 must turn the remaining semantic, host and runtime cases into automated tests. The expectations below are not reported as observed results. Each program is checked as a whole; expected error codes refer to the first failing phase.
 
 ## Fintech fixture
 
