@@ -1,0 +1,14 @@
+{
+  "spec_version": "0.1",
+  "decision": "withdrawal",
+  "outcome": "review",
+  "reason": "Identity evidence missing",
+  "trace": [
+    {
+      "rule": 1,
+      "matched": true,
+      "outcome": "review",
+      "reason": "Identity evidence missing"
+    }
+  ]
+}

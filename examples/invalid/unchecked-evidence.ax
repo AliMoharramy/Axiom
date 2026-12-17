@@ -1,0 +1,5 @@
+// Expected AX303: no known-state refinement.
+decision invalid(identity: Evidence<Bool>) {
+    when identity.value { allow because "unchecked"; }
+    otherwise { deny because "fallback"; }
+}
