@@ -1,6 +1,6 @@
 # Reference implementation architecture
 
-Status: the Go source frontend is implemented in internal/source, internal/token, internal/diagnostic, internal/lexer, internal/ast and internal/parser. Static checking, evaluation, host input and CLI packages remain planned.
+Status: the Go source frontend and static checker are implemented in internal/source, internal/token, internal/diagnostic, internal/lexer, internal/ast, internal/parser and internal/checker. Evaluation, host input and CLI packages remain planned.
 
 ```mermaid
 flowchart TD
@@ -25,7 +25,7 @@ flowchart TD
 | internal/lexer | UTF-8 scanning and lexical diagnostics | Implemented |
 | internal/ast | Syntax node definitions and source spans | Implemented |
 | internal/parser | Recursive descent with precedence-layered expression parsing | Implemented |
-| internal/checker | Name resolution, typing, evidence refinement, call graph | Planned |
+| internal/checker | Name resolution, exact typing, evidence refinement, definite return, recursion checks, and sealed checked-program results | Implemented |
 | internal/value | Runtime values and evidence tags | Planned |
 | internal/eval | Pure evaluation and decision rules | Planned |
 | internal/host | Synthetic input decoding and trusted construction | Planned |
@@ -38,7 +38,7 @@ Dependencies flow from CLI to frontend/checker/evaluator, never the reverse. Eva
 
 ## Validation
 
-Unit tests per package, grammar/precedence tests, checked arithmetic edge cases, golden diagnostics, evidence refinement and non-forgeability tests, first-match traces, repeatability tests and lexer/parser fuzzing. Resource limits (source length, nesting and evaluation steps) must be enforced before running untrusted inputs. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. No claims of a hardened sandbox.
+Unit tests per package, grammar/precedence tests, checked arithmetic edge cases, golden diagnostics, evidence refinement and non-forgeability tests, first-match traces, repeatability tests and lexer/parser fuzzing. The checker accepts ASTs, validates structural depth and type/name/control-flow rules, and returns a `CheckedProgram` whose syntax tree is private and only exposed as a defensive copy. Resource limits (source length, nesting and evaluation steps) must be enforced before running untrusted inputs. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. No claims of a hardened sandbox.
 
 ## Tooling
 
