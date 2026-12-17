@@ -43,6 +43,8 @@ This program can be checked and run with the v0.1 CLI against explicitly selecte
 - [Trust and threat model](docs/security/threat-model.md)
 - [Fintech demonstration](docs/use-cases/fintech.md)
 - [Research and evaluation](docs/research.md)
+- [Academic report](docs/academic/report.md) · [Persian defense guide](docs/academic/defense-fa.md)
+- [Release verification](docs/academic/verification.md) · [Draft release notes](docs/academic/release-notes.md)
 - [Roadmap](ROADMAP.md)
 - [Decision records](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
