@@ -6,7 +6,7 @@ Axiom is an early-stage language design and research project for human developer
 
 Its first practical application is a simulated fintech decision engine. The language core is domain-neutral; finance is a proving ground, not a restriction.
 
-> Status: v0.1 specification accepted; the source frontend, static checker and deterministic library runtime are implemented. There is no CLI, production security guarantee or live financial integration.
+> Status: v0.1 specification accepted; the source frontend, static checker, deterministic runtime and offline CLI are implemented. There is no production security guarantee or live financial integration.
 
 ## Why Axiom?
 
@@ -31,7 +31,7 @@ decision withdrawal(amount: Int, identity: Evidence<Bool>) {
 }
 ```
 
-This is a design sketch, not executable code. An allow decision does not itself authorize or execute a withdrawal.
+This program can be checked and run with the v0.1 CLI against explicitly selected synthetic fixture JSON. All examples are simulated; an allow result is data and does not authorize or execute a withdrawal.
 
 ## Project documents
 
@@ -49,6 +49,44 @@ This is a design sketch, not executable code. An allow decision does not itself 
 
 ## Development
 
-The reference implementation uses Go and the standard library. The source frontend provides source spans, diagnostics, a lexer, AST and parser; the static checker validates types, scopes, evidence refinements and function control flow; the deterministic library runtime evaluates sealed checked programs with strict synthetic JSON inputs and bounded execution. Run go test ./..., go vet ./... and go build ./... for local checks. CLI execution remains planned for A05.
+The reference implementation uses Go 1.26.0 and the standard library. The CLI preserves the source → parser → checker → host decoder → evaluator pipeline. It bounds source and input reads, uses strict synthetic JSON fixtures, and returns decision data without external effects.
+
+### Windows PowerShell
+
+```powershell
+New-Item -ItemType Directory -Force .\bin | Out-Null
+go build -o .\bin\axiom.exe .\cmd\axiom
+.\bin\axiom.exe check .\examples\withdrawal.ax
+.\bin\axiom.exe run .\examples\withdrawal.ax --decision withdrawal --input .\examples\fixtures\D04-allow.json --json
+go test -count=1 ./...
+```
+
+Run all five simulated withdrawal fixtures:
+
+```powershell
+Get-ChildItem .\examples\fixtures\D*.json | Sort-Object Name | ForEach-Object {
+    & .\bin\axiom.exe run .\examples\withdrawal.ax --decision withdrawal --input $_.FullName --json
+    if ($LASTEXITCODE -ne 0) { throw "Axiom demo failed for $($_.Name)" }
+}
+```
+
+### Unix shell
+
+```sh
+mkdir -p ./bin
+go build -o ./bin/axiom ./cmd/axiom
+./bin/axiom check ./examples/withdrawal.ax
+./bin/axiom run ./examples/withdrawal.ax --decision withdrawal --input ./examples/fixtures/D04-allow.json --json
+go test -count=1 ./...
+```
+
+Run all five simulated withdrawal fixtures:
+
+```sh
+set -eu
+for input in examples/fixtures/D*.json; do
+    ./bin/axiom run ./examples/withdrawal.ax --decision withdrawal --input "$input" --json
+done
+```
 
 Axiom is intended for eventual open-source publication. Repository visibility and licensing remain owner-controlled; no open-source license has been granted yet.

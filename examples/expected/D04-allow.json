@@ -1,0 +1,25 @@
+{
+  "spec_version": "0.1",
+  "decision": "withdrawal",
+  "outcome": "allow",
+  "reason": "Decision requirements satisfied",
+  "trace": [
+    {
+      "rule": 1,
+      "matched": false
+    },
+    {
+      "rule": 2,
+      "matched": false
+    },
+    {
+      "rule": 3,
+      "matched": false
+    },
+    {
+      "rule": 4,
+      "outcome": "allow",
+      "reason": "Decision requirements satisfied"
+    }
+  ]
+}

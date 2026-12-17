@@ -1,0 +1,9 @@
+{
+  "amount": 100,
+  "identity": {
+    "state": "known",
+    "value": true,
+    "source": "demo-fixture",
+    "reference": "identity-001"
+  }
+}

@@ -1,4 +1,4 @@
-// Evaluated by the v0.1 library pipeline; CLI support is planned for A05.
+// Offline A05 CLI demonstration. This source does not execute a real payment.
 // amount uses minor units in a single simulated currency.
 decision withdrawal(amount: Int, identity: Evidence<Bool>) {
     when identity is unknown {

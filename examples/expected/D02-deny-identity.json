@@ -1,0 +1,18 @@
+{
+  "spec_version": "0.1",
+  "decision": "withdrawal",
+  "outcome": "deny",
+  "reason": "Identity verification failed",
+  "trace": [
+    {
+      "rule": 1,
+      "matched": false
+    },
+    {
+      "rule": 2,
+      "matched": true,
+      "outcome": "deny",
+      "reason": "Identity verification failed"
+    }
+  ]
+}

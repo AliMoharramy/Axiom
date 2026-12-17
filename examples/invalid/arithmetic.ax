@@ -1,0 +1,5 @@
+// Expected AX501 when evaluated with {}.
+decision invalid() {
+    when 1 / 0 == 0 { allow because "unreachable"; }
+    otherwise { deny because "fallback"; }
+}
