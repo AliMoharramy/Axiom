@@ -1,6 +1,6 @@
 # v0.1 conformance expectations
 
-Status: specification fixtures. A02 adds executable tests for lexical, syntax, span and frontend limit cases. A03 adds checker tests for static typing, scope, return-flow, recursion, decision and evidence-refinement cases. A04 adds runtime tests for D01–D05, applicable L/H cases, trace determinism, strict host JSON, arithmetic and evaluation limits. A05 remains responsible for CLI conformance. The table defines expected behavior; runtime coverage is implemented in package tests and is not a separate certification. Each program is checked as a whole; expected error codes refer to the first failing phase.
+Status: specification fixtures. A02 adds executable frontend and nesting tests; A03 adds checker tests; A04 adds runtime, evidence, trace and host JSON tests; A05 adds end-to-end tests that build and execute the CLI against D01–D05 and the supplied invalid examples. The table defines expected behavior; observed local CLI receipts are recorded in [the demo README](../../examples/README.md). Each program is checked as a whole; expected error codes refer to the first failing phase.
 
 ## Fintech fixture
 
@@ -55,3 +55,15 @@ For successful function-only fragments, append a decision with a guard comparing
 | R03 | host input >65536 bytes or nesting >16 | AX402 |
 
 Add boundary and fuzz cases during implementation. Do not report these expectations as observed outcomes.
+
+## CLI cases
+
+| ID | Scenario | Expected |
+|---|---|---|
+| C01 | `axiom check examples/withdrawal.ax` | exit 0; stdout is `OK` plus newline |
+| C02 | run any valid withdrawal fixture with `--json` | exit 0; one JSON result on stdout; empty stderr |
+| C03 | invalid/unchecked-evidence.ax with `check` | AX303; exit 3; empty stdout |
+| C04 | invalid-duplicate.json with `run --json` | AX402; exit 2; one diagnostic on stderr; empty stdout |
+| C05 | invalid/arithmetic.ax with `run --json` | AX501; exit 4; one diagnostic on stderr; empty stdout |
+| C06 | missing path, invalid arguments or unknown decision | AX401; exit 2; empty stdout |
+| C07 | oversized source/input, excessive JSON nesting or evaluation work | AX601/AX402/AX602; exit 3/2/4 respectively |

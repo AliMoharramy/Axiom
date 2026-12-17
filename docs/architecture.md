@@ -1,6 +1,6 @@
 # Reference implementation architecture
 
-Status: the Go source frontend, static checker and deterministic library runtime are implemented. CLI support remains planned.
+Status: the Go source frontend, static checker, deterministic library runtime and offline CLI are implemented.
 
 ```mermaid
 flowchart TD
@@ -19,7 +19,7 @@ flowchart TD
 
 | Path | Responsibility | Status |
 |---|---|---|
-| cmd/axiom | CLI entry point, input/output and exit status | Planned |
+| cmd/axiom | `check` and `run` commands, bounded file reads, output formatting and exit status mapping | Implemented |
 | internal/source | Source files, byte spans, line mapping | Implemented |
 | internal/token | Token kinds and locations | Implemented |
 | internal/lexer | UTF-8 scanning and lexical diagnostics | Implemented |
@@ -31,15 +31,15 @@ flowchart TD
 | internal/host | Strict bounded JSON fixture decoding and explicit synthetic evidence construction | Implemented |
 | internal/diagnostic | Stable diagnostic records and rendering | Implemented |
 | internal/trace | Ordered decision events and logical result serialization | Implemented |
-| tests/conformance | Language-level positive and negative expectations | D01–D05, applicable L/H cases and runtime limits are exercised by package tests; CLI cases remain planned |
+| tests/conformance | Language-level positive and negative expectations | D01–D05, runtime limits, host errors and CLI exit/output behavior are exercised by package tests |
 | examples | Demonstrations | `examples/withdrawal.ax` is evaluated through parser, checker, host decoder and evaluator tests |
 
 Dependencies flow from CLI to frontend/checker/evaluator, never the reverse. Evaluator accepts only checked programs and validates host inputs again. AST and diagnostics must not depend on external providers. Host adapter is the sole trusted source of known evidence. Use standard library initially; dependencies require rationale.
 
 ## Validation
 
-Unit tests per package cover grammar/precedence, checked arithmetic, evidence refinement, host JSON, first-match traces, repeatability and bounded execution. The checker accepts ASTs, validates structural depth and type/name/control-flow rules, and returns a `CheckedProgram` whose syntax tree is private and only exposed as a defensive copy. The evaluator accepts only that sealed checked representation, validates typed host values before guards, and enforces 32 active calls and 10000 evaluation steps. Host input rejects duplicate keys, invalid UTF-8, trailing documents and excessive size or nesting. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. These are prototype safeguards, not a hardened sandbox.
+Package tests cover grammar/precedence, checked arithmetic, evidence refinement, host JSON, first-match traces, repeatability and bounded execution. End-to-end tests build and execute the CLI binary against the five synthetic withdrawal fixtures and negative examples, checking exit codes and stdout/stderr separation. The checker returns a `CheckedProgram` with private syntax and a defensive accessor copy; the evaluator accepts only this sealed representation, validates typed host values before guards, and enforces 32 active calls and 10000 evaluation steps. The CLI reads no more than one byte above the source/input limit before rejecting oversized data. These are prototype safeguards, not a hardened sandbox.
 
 ## Tooling
 
-Planned commands: axiom check FILE; axiom run FILE --decision NAME --input FILE --json. The module path and Go 1.26.0 minimum are recorded in go.mod. CI is deferred until runtime commands exist and owner confirms budget; local checks remain available.
+Commands: `axiom check FILE`; `axiom run FILE --decision NAME --input FILE [--json]`. The module path and Go 1.26.0 minimum are recorded in go.mod. CI remains deferred; local checks are documented in the root README.
