@@ -235,14 +235,21 @@ func TestResourceLimits(t *testing.T) {
 		assertDiagnostic(t, err, diagnostic.LimitError)
 	})
 	t.Run("syntax nesting", func(t *testing.T) {
-		accepted := `fn f() -> Int { return ` + strings.Repeat("(", source.MaxNestingDepth-1) + "1" +
-			strings.Repeat(")", source.MaxNestingDepth-1) + `; }`
+		// Program, function, block, return and literal occupy five levels.
+		accepted := `fn f() -> Int { return ` + strings.Repeat("(", source.MaxNestingDepth-5) + "1" +
+			strings.Repeat(")", source.MaxNestingDepth-5) + `; }`
 		if _, err := Parse(source.New("max.ax", accepted)); err != nil {
 			t.Fatalf("depth at the inclusive limit rejected: %v", err)
 		}
-		rejected := `fn f() -> Int { return ` + strings.Repeat("(", source.MaxNestingDepth) + "1" +
-			strings.Repeat(")", source.MaxNestingDepth) + `; }`
+		rejected := `fn f() -> Int { return ` + strings.Repeat("(", source.MaxNestingDepth-4) + "1" +
+			strings.Repeat(")", source.MaxNestingDepth-4) + `; }`
 		_, err := Parse(source.New("deep.ax", rejected))
+		assertDiagnostic(t, err, diagnostic.LimitError)
+
+		// Also exercise the early syntax-recursion guard.
+		deepGroups := `fn f() -> Int { return ` + strings.Repeat("(", source.MaxNestingDepth+1) +
+			"1" + strings.Repeat(")", source.MaxNestingDepth+1) + `; }`
+		_, err = Parse(source.New("deep-groups.ax", deepGroups))
 		assertDiagnostic(t, err, diagnostic.LimitError)
 
 		deepBlocks := "fn f() -> Unit {" + strings.Repeat("if true {", source.MaxNestingDepth) +
@@ -295,4 +302,72 @@ func assertDiagnostic(t *testing.T, err error, code string) {
 	if got.Code != code {
 		t.Fatalf("diagnostic code = %s, want %s: %v", got.Code, code, err)
 	}
+}
+
+func TestDecisionOtherwiseOnlyStartsFallback(t *testing.T) {
+	for _, input := range []string{
+		`decision d() { when true otherwise { allow because "bad"; } otherwise { deny because "fallback"; } }`,
+		`decision d() { when false otherwise { deny because "bad"; } otherwise { review because "fallback"; } }`,
+		`decision d() { otherwise { deny because "fallback"; } when true { allow because "bad"; } }`,
+		`decision d() { otherwise { deny because "fallback"; } otherwise { allow because "bad"; } }`,
+	} {
+		_, err := Parse(source.New("invalid.ax", input))
+		assertDiagnostic(t, err, diagnostic.SyntaxError)
+	}
+
+	for _, input := range []string{
+		`decision d() { otherwise { deny because "fallback"; } }`,
+		`decision d() { when false { deny because "first"; } when true { allow because "second"; } otherwise { review because "fallback"; } }`,
+	} {
+		program := parseOK(t, input)
+		decision := program.Declarations[0].(*ast.DecisionDecl)
+		want := strings.Index(input, "otherwise")
+		if decision.Fallback.Span.Start != want {
+			t.Fatalf("fallback span starts at %d, want %d", decision.Fallback.Span.Start, want)
+		}
+	}
+}
+
+func TestWholeASTDepthBoundaries(t *testing.T) {
+	for _, tc := range []struct {
+		name  string
+		build func(int) string
+	}{
+		{
+			name: "mixed blocks and left-associated expressions",
+			build: func(extra int) string {
+				return "fn f() -> Int {" + strings.Repeat("if true {", 20) +
+					"return 1" + strings.Repeat(" + 1", 19+extra) + ";" +
+					strings.Repeat("}", 20) + "}"
+			},
+		},
+		{
+			name: "nested calls",
+			build: func(extra int) string {
+				n := source.MaxNestingDepth - 5 + extra
+				return "fn f() -> Int { return " + strings.Repeat("g(", n) +
+					"1" + strings.Repeat(")", n) + "; }"
+			},
+		},
+		{
+			name: "left-associated expression",
+			build: func(extra int) string {
+				return "fn f() -> Int { return 1" +
+					strings.Repeat(" + 1", source.MaxNestingDepth-5+extra) + "; }"
+			},
+		},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			parseOK(t, tc.build(0))
+			_, err := Parse(source.New("too-deep.ax", tc.build(1)))
+			assertDiagnostic(t, err, diagnostic.LimitError)
+		})
+	}
+
+	// Both isolated limits pass; their combined tree must be rejected.
+	input := "fn f() -> Int {" + strings.Repeat("if true {", 40) +
+		"return 1" + strings.Repeat(" + 1", 40) + ";" +
+		strings.Repeat("}", 40) + "}"
+	_, err := Parse(source.New("mixed.ax", input))
+	assertDiagnostic(t, err, diagnostic.LimitError)
 }

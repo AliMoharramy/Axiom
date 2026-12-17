@@ -24,7 +24,7 @@ flowchart TD
 | internal/token | Token kinds and locations | Implemented |
 | internal/lexer | UTF-8 scanning and lexical diagnostics | Implemented |
 | internal/ast | Syntax node definitions and source spans | Implemented |
-| internal/parser | Recursive descent and Pratt expression parsing | Implemented |
+| internal/parser | Recursive descent with precedence-layered expression parsing | Implemented |
 | internal/checker | Name resolution, typing, evidence refinement, call graph | Planned |
 | internal/value | Runtime values and evidence tags | Planned |
 | internal/eval | Pure evaluation and decision rules | Planned |
@@ -38,7 +38,7 @@ Dependencies flow from CLI to frontend/checker/evaluator, never the reverse. Eva
 
 ## Validation
 
-Unit tests per package, grammar/precedence tests, checked arithmetic edge cases, golden diagnostics, evidence refinement and non-forgeability tests, first-match traces, repeatability tests and lexer/parser fuzzing. Resource limits (source length, nesting and evaluation steps) must be enforced before running untrusted inputs. No claims of a hardened sandbox.
+Unit tests per package, grammar/precedence tests, checked arithmetic edge cases, golden diagnostics, evidence refinement and non-forgeability tests, first-match traces, repeatability tests and lexer/parser fuzzing. Resource limits (source length, nesting and evaluation steps) must be enforced before running untrusted inputs. The frontend guards syntax recursion and expression construction during parsing, then validates the complete AST before returning it. No claims of a hardened sandbox.
 
 ## Tooling
 

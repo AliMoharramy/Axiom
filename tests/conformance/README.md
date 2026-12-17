@@ -50,7 +50,7 @@ For successful function-only fragments, append a decision with a guard comparing
 | H03 | known evidence without reference, wrong scalar type, extra fields or null | AX402 |
 | H04 | unknown evidence with value or unrecognized reason | AX402 |
 | H05 | malformed UTF-8 or trailing JSON document | AX402 |
-| R01 | source > 65536 bytes or syntax depth > 64 | AX601 |
+| R01 | source > 65536 bytes or syntax/whole-AST depth > 64 (including mixed blocks and expressions) | AX601 |
 | R02 | >32 active function calls or >10000 evaluation steps | AX602 |
 | R03 | host input >65536 bytes or nesting >16 | AX402 |
 

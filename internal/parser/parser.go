@@ -13,16 +13,15 @@ func Parse(file *source.File) (*ast.Program, error) {
 	if err != nil {
 		return nil, err
 	}
-	return ParseTokens(file, tokens)
-}
-
-func ParseTokens(file *source.File, tokens []token.Token) (*ast.Program, error) {
-	if len(tokens) == 0 || tokens[len(tokens)-1].Kind != token.EOF {
-		eof := file.Span(file.Len(), file.Len())
-		tokens = append(append([]token.Token(nil), tokens...), token.Token{Kind: token.EOF, Span: eof})
-	}
 	p := &parser{file: file, tokens: tokens}
-	return p.parseProgram()
+	program, err := p.parseProgram()
+	if err != nil {
+		return nil, err
+	}
+	if err := validateASTDepth(program, 1); err != nil {
+		return nil, err
+	}
+	return program, nil
 }
 
 type parser struct {
@@ -143,10 +142,12 @@ func (p *parser) parseDecision() (ast.Declaration, error) {
 	if !p.check(token.KeywordOtherwise) {
 		return nil, p.syntax("decision requires an otherwise fallback", p.peek().Span)
 	}
+	fallbackStart := p.advance()
 	fallback, err := p.parseOutcome()
 	if err != nil {
 		return nil, err
 	}
+	fallback.Span = p.file.Span(fallbackStart.Span.Start, fallback.Span.End)
 	close, err := p.expect(token.RightBrace, "expected '}' after decision fallback")
 	if err != nil {
 		return nil, err
@@ -359,13 +360,6 @@ func (p *parser) parseIf() (ast.Statement, error) {
 }
 
 func (p *parser) parseOutcome() (ast.Outcome, error) {
-	start := p.peek()
-	if start.Kind != token.KeywordOtherwise && start.Kind != token.LeftBrace {
-		return ast.Outcome{}, p.syntax("expected decision outcome block", p.peek().Span)
-	}
-	if start.Kind == token.KeywordOtherwise {
-		p.advance()
-	}
 	open, err := p.expect(token.LeftBrace, "expected '{' before decision outcome")
 	if err != nil {
 		return ast.Outcome{}, err
@@ -406,7 +400,7 @@ func (p *parser) parseOutcome() (ast.Outcome, error) {
 	return ast.Outcome{
 		Kind:   kind,
 		Reason: reasonText,
-		Span:   p.file.Span(start.Span.Start, close.Span.End),
+		Span:   p.file.Span(open.Span.Start, close.Span.End),
 	}, nil
 }
 
