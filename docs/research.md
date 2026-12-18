@@ -15,4 +15,4 @@ Compare identical synthetic withdrawal scenarios with a small conventional Go co
 
 See [conformance expectations](../tests/conformance/README.md).
 
-The A06 preparation includes a [conventional Go comparison test](../examples/baseline/baseline_test.go) for the five valid fixtures and an [academic report](academic/report.md). Results are pending A06 verification; the baseline is intentionally not a general-purpose input validator or authorization engine.
+The A06 preparation includes a [conventional Go comparison test](../examples/baseline/baseline_test.go) for the five valid fixtures and an [academic report](academic/report.md). A06 verification on Windows/amd64 with Go 1.26.0 found all five baseline outcomes matched Axiom and their expected decisions. See the [verification receipt](academic/verification.md) for the exact tested source and limitations. The baseline is intentionally not a general-purpose input validator or authorization engine.

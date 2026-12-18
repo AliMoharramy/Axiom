@@ -72,7 +72,7 @@ The 16 named CLI end-to-end subtests also passed: success formatting, all five f
 
 The academic [report](report.md) now records the observed Go baseline comparison. The Persian [defense guide](defense-fa.md) was checked against the CLI output, trace behavior and runtime limits. Neither document claims research superiority or real financial effects.
 
-The receipt update is documentation-only. The tested source and the final branch retain identical Go source, fixtures, and `go.mod`; only the academic report and verification receipt are updated after the tested source commit. The final branch commit SHA is reported with the PR receipt.
+The first receipt update (`3395718dba619b5870a2a744b73cb24612c111de`, tree `aa175e82672b63e1e15238a4bfee7939bf4170c8`) changes only this receipt and the academic report. Subsequent final-review edits are documentation-only. The exact reviewed head and source-equivalence check are recorded in [PR #17](https://github.com/AliMoharramy/Axiom/pull/17); no independent rerun or binary rebuild is claimed by the review assistant.
 
 Build the final Windows executable in ignored bin/ or dist/. Do not commit binaries. If testing an additional platform, distinguish native execution from cross-compilation. No paid CI, network-dependent model APIs or external services.
 
@@ -81,7 +81,7 @@ Report actual observed output/exit summary, baseline test output and SHA-256 usi
 ## Release gate
 
 - [ ] A06 focused PR reviewed and accepted.
-- [ ] Final verification receipt complete and tied to tested source.
+- [x] Final verification receipt complete and tied to tested source.
 - [ ] Report, demo and limitations reviewed by maintainer; course AI-disclosure rules checked.
 - [ ] Explicit maintainer approval of the submission package and private v0.1.0 tag/release.
 - [ ] After approval, create release/tag from accepted main and verify target; keep repository private.

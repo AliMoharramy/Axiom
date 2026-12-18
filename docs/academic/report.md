@@ -62,7 +62,7 @@ The expected [conformance cases](../../tests/conformance/README.md) were specifi
 | D04 known true, positive amount | allow | 4 | 0 |
 | D05 missing identity, negative amount | review | 1 | 0 |
 
-All five A05 reported outputs matched expected decoded JSON. The A06 candidate was independently verified at source commit `f80e70ec2f812077ad457350694474d0755333cf` with Go 1.26.0 on Windows/amd64. Its built CLI reproduced all five decoded expected JSON results, trace order, exit codes and stream separation; a repeated D04 output was byte-identical. Full commands, artifact identity and diagnostics are recorded in [verification.md](verification.md).
+All five A05 reported outputs matched expected decoded JSON. The A06 candidate was verified by Codex on the maintainer’s Windows workstation at source commit `f80e70ec2f812077ad457350694474d0755333cf` with Go 1.26.0 on Windows/amd64. Its built CLI reproduced all five decoded expected JSON results, trace order, exit codes and stream separation; a repeated D04 output was byte-identical. Full commands, artifact identity and diagnostics are recorded in [verification.md](verification.md).
 
 A conventional Go conditional baseline is provided in [baseline_test.go](../../examples/baseline/baseline_test.go). The command `go test -count=1 -v ./examples/baseline` passed all five cases on the A06 candidate. In each case, the ordinary Go result, Axiom result and expected decision matched:
 

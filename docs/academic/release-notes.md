@@ -21,4 +21,4 @@ No real payments, model integrations, external effects, recursion, loops or prod
 
 ## Release status
 
-Draft only. Publish the private release and tag after A06 acceptance and explicit maintainer approval. Do not claim final validation until the actual receipt is recorded.
+The tested A06 candidate passed native Windows/amd64 verification with Go 1.26.0; see the [verification receipt](verification.md) for source identity, actual results and platform limits. Draft only: publish the private release and tag after A06 acceptance and explicit maintainer approval.
