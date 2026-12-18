@@ -2,7 +2,7 @@
 
 Course: Design of Programming Languages · Computer Engineering
 
-Status: academic release candidate; final A06 verification and maintainer approval pending.
+Status: A06 verification completed on the tested candidate; final maintainer review and release approval remain pending.
 
 ## Abstract
 
@@ -52,7 +52,7 @@ The checker rejects unchecked access such as return e.value for an Evidence<Bool
 
 ## 5. Evaluation method and observed results
 
-The expected [conformance cases](../../tests/conformance/README.md) were specified before evaluation. The [demo](../../examples/README.md) records A05 reported execution on a built Windows CLI, Go 1.26.0, tested head 320718286e5072c2ec8ab37a08857277c9a59ccb (merged tree at ae3a9532e21c875e5a12d2f302bfe6adcf06411d).
+The expected [conformance cases](../../tests/conformance/README.md) were specified before evaluation. The [demo](../../examples/README.md) records the historical A05 execution on a built Windows CLI, Go 1.26.0, tested head 320718286e5072c2ec8ab37a08857277c9a59ccb (merged tree at ae3a9532e21c875e5a12d2f302bfe6adcf06411d).
 
 | Case | Expected and reported outcome | Trace events | Exit |
 |---|---|---:|---:|
@@ -62,9 +62,19 @@ The expected [conformance cases](../../tests/conformance/README.md) were specifi
 | D04 known true, positive amount | allow | 4 | 0 |
 | D05 missing identity, negative amount | review | 1 | 0 |
 
-All five reported outputs matched expected decoded JSON; the earlier receipt reports deterministic repeat of D04, AX303/3 for unchecked evidence, AX402/2 for duplicate input, AX501/4 for division by zero, and AX601/AX602 for resource limits. The reported go test, vet and build passed. These are historical A05 observations, not the final release receipt.
+All five A05 reported outputs matched expected decoded JSON. The A06 candidate was independently verified at source commit `f80e70ec2f812077ad457350694474d0755333cf` with Go 1.26.0 on Windows/amd64. Its built CLI reproduced all five decoded expected JSON results, trace order, exit codes and stream separation; a repeated D04 output was byte-identical. Full commands, artifact identity and diagnostics are recorded in [verification.md](verification.md).
 
-A conventional Go conditional baseline is provided in [baseline_test.go](../../examples/baseline/baseline_test.go). It reads the same five valid fixtures and compares its outcome with the Axiom interpreter and specified expectations. Baseline results remain pending A06 execution. Ordinary Go can express the same policy; the comparison illustrates language-level enforcement and automatic trace generation rather than performance or safety superiority. The baseline intentionally does not implement a general JSON validator, language checker or trace engine.
+A conventional Go conditional baseline is provided in [baseline_test.go](../../examples/baseline/baseline_test.go). The command `go test -count=1 -v ./examples/baseline` passed all five cases on the A06 candidate. In each case, the ordinary Go result, Axiom result and expected decision matched:
+
+| Case | Expected | Conventional Go | Axiom | Axiom trace events |
+|---|---|---|---|---:|
+| D01 missing identity | review | review | review | 1 |
+| D02 known false | deny | deny | deny | 2 |
+| D03 zero amount | deny | deny | deny | 3 |
+| D04 known true, positive amount | allow | allow | allow | 4 |
+| D05 missing identity, negative amount | review | review | review | 1 |
+
+Ordinary Go can express the same policy; the comparison illustrates language-level enforcement and automatic trace generation rather than performance or safety superiority. The baseline intentionally does not implement a general JSON validator, language checker or trace engine.
 
 ## 6. Limitations and future work
 
