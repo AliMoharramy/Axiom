@@ -1,6 +1,6 @@
 # A06 release verification gate
 
-Status: verification completed for the A06 candidate on 2026-12-18. Final maintainer review and explicit release approval remain pending.
+Status: verification completed for the A06 candidate on 2026-12-18. Technical review and explicit maintainer approval were recorded on 2026-12-18.
 
 Accepted A05 main: `ae3a9532e21c875e5a12d2f302bfe6adcf06411d`. A05 tested head: `320718286e5072c2ec8ab37a08857277c9a59ccb`; the merged tree was confirmed identical. Earlier A05 receipts are in [PR #16](https://github.com/AliMoharramy/Axiom/pull/16) and the [demo README](../../examples/README.md).
 
@@ -80,11 +80,8 @@ Report actual observed output/exit summary, baseline test output and SHA-256 usi
 
 ## Release gate
 
-- [ ] A06 focused PR reviewed and accepted.
+- [x] A06 focused PR reviewed and accepted; merged as `cfda2175d10ce39701ef2a2cd6778549bf6e2e11` with reviewed tree `f2813c9d5cb170ce58c80338a0c79805f3e817fe`.
 - [x] Final verification receipt complete and tied to tested source.
-- [ ] Report, demo and limitations reviewed by maintainer; course AI-disclosure rules checked.
-- [ ] Explicit maintainer approval of the submission package and private v0.1.0 tag/release.
-- [ ] After approval, create release/tag from accepted main and verify target; keep repository private.
-- [ ] Close Issue #7 only after required release gate, or explicitly record outstanding work.
-
-No release has been created by this preparation. See [release notes draft](release-notes.md).
+- [x] Report, demo and limitations reviewed; maintainer accepted the submission and AI-assistance disclosure on 2026-12-18 (course policy itself was not independently inspected by the reviewer).
+- [x] Explicit maintainer approval of the submission package and private v0.1.0 tag/release.
+Publication and closure are operational steps recorded separately in [Issue #7](https://github.com/AliMoharramy/Axiom/issues/7): create the private release/tag from accepted main, verify its exact target and close the issue only after that gate. The release-finalization commit updates Markdown only; the recorded executable is from the tested source, not a rebuild of the tag. See [release notes](release-notes.md).

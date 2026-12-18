@@ -1,4 +1,4 @@
-# v0.1.0 — Academic Release (draft)
+# v0.1.0 — Academic Release
 
 Axiom's first academic milestone delivers a small statically typed, evidence-oriented programming language with an offline interpreter.
 
@@ -21,4 +21,4 @@ No real payments, model integrations, external effects, recursion, loops or prod
 
 ## Release status
 
-The tested A06 candidate passed native Windows/amd64 verification with Go 1.26.0; see the [verification receipt](verification.md) for source identity, actual results and platform limits. Draft only: publish the private release and tag after A06 acceptance and explicit maintainer approval.
+The tested A06 candidate passed native Windows/amd64 verification with Go 1.26.0; see the [verification receipt](verification.md) for source identity, actual results and platform limits. Technical review and explicit maintainer approval were recorded on 2026-12-18. The repository remains private; publication and tag identity are recorded in [Issue #7](https://github.com/AliMoharramy/Axiom/issues/7). The source archive includes the report, Persian defense guide, fixtures and tests; no executable is committed. Build a local executable using the README or use the previously verified Windows artifact only after confirming its recorded hash.

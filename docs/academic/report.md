@@ -2,7 +2,7 @@
 
 Course: Design of Programming Languages · Computer Engineering
 
-Status: A06 verification completed on the tested candidate; final maintainer review and release approval remain pending.
+Status: A06 verification completed on the tested candidate; technical review and maintainer approval recorded on 2026-12-18.
 
 ## Abstract
 
@@ -88,4 +88,4 @@ Axiom demonstrates a complete small-language pipeline with explicit evidence tag
 
 ## Assistance and evidence
 
-AI tools (ChatGPT and Codex) assisted with design, implementation, review and documentation. The student must review this disclosure against course rules and understand and be able to explain the code. No independent execution by the review assistant is asserted. Final A06 evidence is tracked in [verification.md](verification.md); no release/tag is implied by this report.
+AI tools (ChatGPT and Codex) assisted with design, implementation, review and documentation. The student must review this disclosure against course rules and understand and be able to explain the code. No independent execution by the review assistant is asserted. Final A06 evidence is tracked in [verification.md](verification.md); release publication and the exact tag target are recorded in [Issue #7](https://github.com/AliMoharramy/Axiom/issues/7).

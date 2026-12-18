@@ -6,7 +6,7 @@ Axiom is an early-stage language design and research project for human developer
 
 Its first practical application is a simulated fintech decision engine. The language core is domain-neutral; finance is a proving ground, not a restriction.
 
-> Status: v0.1 specification accepted; the source frontend, static checker, deterministic runtime and offline CLI are implemented. There is no production security guarantee or live financial integration.
+> Status: v0.1.0 academic milestone accepted by the maintainer; the source frontend, static checker, deterministic runtime and offline CLI are implemented. There is no production security guarantee or live financial integration.
 
 ## Why Axiom?
 
@@ -44,7 +44,7 @@ This program can be checked and run with the v0.1 CLI against explicitly selecte
 - [Fintech demonstration](docs/use-cases/fintech.md)
 - [Research and evaluation](docs/research.md)
 - [Academic report](docs/academic/report.md) · [Persian defense guide](docs/academic/defense-fa.md)
-- [Release verification](docs/academic/verification.md) · [Draft release notes](docs/academic/release-notes.md)
+- [Release verification](docs/academic/verification.md) · [Release notes](docs/academic/release-notes.md)
 - [Roadmap](ROADMAP.md)
 - [Decision records](docs/adr/README.md)
 - [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
