@@ -14,3 +14,5 @@ Neither comparison establishes novelty. Further work should examine provenance, 
 Compare identical synthetic withdrawal scenarios with a small conventional Go conditional baseline that explicitly handles missing identity. Record expected outcomes before testing, actual outcomes, rejected invalid programs, determinism and trace completeness. Describe the added language machinery and trade-offs; no claims of superiority, token savings or production readiness without evidence. Report exact commands, version and limitations, and disclose AI assistance per course policy.
 
 See [conformance expectations](../tests/conformance/README.md).
+
+The A06 preparation includes a [conventional Go comparison test](../examples/baseline/baseline_test.go) for the five valid fixtures and an [academic report](academic/report.md). A06 verification on Windows/amd64 with Go 1.26.0 found all five baseline outcomes matched Axiom and their expected decisions. See the [verification receipt](academic/verification.md) for the exact tested source and limitations. The baseline is intentionally not a general-purpose input validator or authorization engine.
